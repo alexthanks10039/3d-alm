@@ -34,7 +34,7 @@ npm run dev
 
 Откройте http://localhost:3000.
 
-Локальная PostGIS: `docker compose up -d db`. Для облачного режима используйте connection string Neon в `DATABASE_URL`. Не коммитьте реальные секреты.
+Локальная PostGIS: `docker compose up -d db`. Docker Compose читает переменные из `.env`. Для запуска Next.js напрямую без Compose можно использовать `.env.local`. Для облачного режима используйте connection string Neon в `DATABASE_URL`. Не коммитьте реальные секреты.
 
 ## Команды
 
