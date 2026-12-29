@@ -16,13 +16,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+      start_period: 10s
+
   web:
     build: .
     container_name: 3d-almaty-web
+    init: true
     restart: unless-stopped
     environment:
       NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
       DATABASE_URL: postgresql://${POSTGRES_USER:-almaty}:${POSTGRES_PASSWORD:-change_me_local}@db:5432/${POSTGRES_DB:-almaty}
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
     ports:
       - "3000:3000"
     volumes:
@@ -32,5 +37,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
 volumes:
   almaty_postgis:
