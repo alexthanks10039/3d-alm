@@ -24,7 +24,14 @@ SUMO уже содержит вычислительное ядро на C++. С�
 
 ## Быстрый старт
 
-Требования: Node.js 22+, npm; Docker Desktop для локальной БД.
+Требования: Git, Node.js 22+, npm 10.9+, Docker Desktop для локального запуска.
+
+Склонируйте репозиторий:
+
+```bash
+git clone https://github.com/alexthanks10039/3d-alm.git
+cd 3d-alm
+```
 
 ### Вариант A — полностью локально через Docker
 
@@ -39,7 +46,7 @@ docker compose up --build
 
 ```bash
 cp .env.example .env.local
-npm install
+npm ci
 npm run dev
 ```
 
