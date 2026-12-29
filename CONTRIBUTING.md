@@ -1,12 +1,33 @@
 # Участие в разработке
 
-## Рабочий процесс
+## Git workflow
 
-1. Создавайте отдельную ветку от актуального main: feat/название, fix/название или docs/название.
-2. Не коммитьте напрямую в main для обычных изменений. Используйте Pull Request.
-3. Перед PR выполните npm run typecheck, npm run lint и npm run build.
-4. В PR опишите проблему, решение, способ проверки и возможные риски.
-5. Для переноса геоданных указывайте источник, commit SHA, лицензию и шаги преобразования.
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feat/short-description
+# внесите изменения
+npm run typecheck
+npm run lint
+npm run build
+git add .
+git commit -m "feat: short description"
+git push -u origin HEAD
+``
+
+Откройте Pull Request в `main`. Не выполняйте обычные продуктовые изменения напрямую в `main`.
+
+Типы веток: `feat/*`, `fix/*`, `docs/*`, `chore/*`.
+
+Рекомендуемый формат коммитов: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`.
+
+## Требования к Pull Request
+
+1. Укажите проблему, решение, способ проверки и риски.
+2. Выполните `npm run typecheck`, `npm run lint`, `npm run build`.
+3. Если затронут runtime/Docker, проверьте локальный запуск.
+4. Для геоданных укажите источник, commit SHA, лицензию, CRS и преобразования.
+5. Не объединяйте PR, пока обязательный CI не завершился успешно.
 
 ## Правила проекта
 
