@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          # package-lock.json is not committed yet; avoid setup-node's implicit lockfile cache lookup.
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm install
