@@ -26,15 +26,26 @@ SUMO уже содержит вычислительное ядро на C++. С�
 
 Требования: Node.js 22+, npm; Docker Desktop для локальной БД.
 
+### Вариант A — полностью локально через Docker
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Откройте http://localhost:3000. Compose поднимет Next.js и PostgreSQL с PostGIS. Проверка состояния: `docker compose ps`; логи: `docker compose logs -f web db`; остановка: `docker compose down`. Данные БД сохраняются в Docker volume `almaty_postgis`. Чтобы удалить и контейнеры, и данные БД: `docker compose down -v`.
+
+### Вариант B — Next.js напрямую на компьютере
+
 ```bash
 cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-Откройте http://localhost:3000.
+Для локальной БД отдельно запустите `docker compose up -d db`. В `.env.local` параметр `DATABASE_URL` должен указывать на `localhost:5432`.
 
-Локальная PostGIS: `docker compose up -d db`. Docker Compose читает переменные из `.env`. Для запуска Next.js напрямую без Compose можно использовать `.env.local`. Для облачного режима используйте connection string Neon в `DATABASE_URL`. Не коммитьте реальные секреты.
+Для облачного режима используйте connection string Neon в `DATABASE_URL`. Не коммитьте реальные секреты. Значения из `.env.example` предназначены только для локальной разработки, замените пароль перед любым внешним доступом.
 
 ## Команды
 
