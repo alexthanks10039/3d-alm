@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    container_name: 3d-almaty-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-almaty}
+      POSTGRES_USER: ${POSTGRES_USER:-almaty}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - almaty_postgis:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-almaty} -d ${POSTGRES_DB:-almaty}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build: .
+    container_name: 3d-almaty-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:-almaty}:${POSTGRES_PASSWORD:-change_me_local}@db:5432/${POSTGRES_DB:-almaty}
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  almaty_postgis:
