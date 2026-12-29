@@ -39,7 +39,7 @@ docker compose logs -f web db
 
 ```bash
 cp .env.example .env.local
-npm install
+npm ci
 npm run dev
 ```
 
@@ -48,9 +48,10 @@ npm run dev
 ## CI и зависимости
 
 - GitHub Actions CI проверяет TypeScript, ESLint, npm audit и production build.
-- В workflow отключен встроенный npm cache setup-node, пока в репозитории нет lockfile. Это устраняет падение setup-node v7 на поиске `package-lock.json`.
-- `package-lock.json` пока не создан: среда настройки не смогла обратиться к npm registry, а локальный npm cache не содержит метаданных зависимостей. Не генерировать фиктивный lockfile.
-- Когда доступ к npm registry будет доступен, выполнить `npm install --package-lock-only`, проверить diff и закоммитить настоящий `package-lock.json`. После этого можно включить `cache: npm` в setup-node и заменить установку на `npm ci`.
+- `package-lock.json` создан npm 10.9.9 (lockfile v3, 457 пакетов) и хранится в репозитории.
+- CI использует `npm ci --no-audit --no-fund`, npm cache и `npm audit --audit-level=high`.
+- Dockerfile также использует `npm ci`, поэтому сборка воспроизводима по lock-файлу.
+- Docker Compose smoke test в GitHub Actions успешно собрал контейнеры, дождался healthcheck PostGIS и Next.js и проверил HTTP 200.
 
 ## Что осталось сделать вручную / проверить
 
@@ -62,6 +63,5 @@ npm run dev
    - Не разрешать обход правил обычным участникам; владельцу оставить возможность аварийного bypass только если это осознанно нужно.
    - Для merge предпочтительно оставить Squash; отключить merge commits и rebase merge, если не нужны.
    GitHub-интеграция в этой среде умеет читать настройки, но не создавать rulesets. Сейчас `main` не защищена и rulesets не обнаружены.
-2. После появления lockfile перейти на `npm ci` в CI и Docker.
-3. Docker daemon недоступен в среде настройки, поэтому Compose healthchecks и реальный локальный запуск пока не прогонялись.
-4. Подключение Neon/PostGIS и Vercel создано, но приложение пока не выполняет запросы к БД: интеграция Drizzle/миграции относится к P1.
+2. Локальный запуск Docker Desktop на компьютере разработчика отдельно не проверен; CI smoke test в GitHub Actions прошёл.
+3. Подключение Neon/PostGIS и Vercel создано, но приложение пока не выполняет запросы к БД: интеграция Drizzle/миграции относится к P1.
