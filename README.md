@@ -63,6 +63,6 @@ npm run dev
 - **P3:** GIS Studio.
 - **P4:** аналитика сценариев и расширенный цифровой двойник.
 
-План переноса: [migration.md](./migration.md). Архитектура: [docs/architecture.md](./docs/architecture.md).
+План переноса: [migration.md](./migration.md). Архитектура: [docs/architecture.md](./docs/architecture.md). Эксплуатация и инфраструктура: [docs/operations.md](./docs/operations.md).
 
 > Визуальная модель GEO-2 может содержать художественное масштабирование расстояний. Её нельзя автоматически использовать как метрически точный источник дорожной сети для SUMO.
