@@ -17,7 +17,7 @@ jobs:
   validate:
     name: Typecheck, lint and build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,11 +26,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          # package-lock.json is not committed yet; avoid setup-node's implicit lockfile cache lookup.
-          package-manager-cache: false
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci --no-audit --no-fund
 
       - name: Dependency security audit
         run: npm audit --audit-level=high
@@ -43,3 +42,15 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Docker Compose smoke test
+        run: |
+          set -euo pipefail
+          cp .env.example .env
+          cleanup() {
+            docker compose logs --no-color || true
+            docker compose down -v || true
+          }
+          trap cleanup EXIT
+          docker compose up --build --wait --wait-timeout 180 -d
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000 >/dev/null
